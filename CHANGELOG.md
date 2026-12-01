@@ -1,5 +1,12 @@
 # Versões do Manual Next01
 
+## v2.60
+- Apresentação refeita como workshop: novo visual (palco escuro, tipografia grande), 28 slides com abertura, introdução, desenvolvimento por área e encerramento. Slides de campos (contrato e O.S.) saíram (ficam no Manual). Slide do Financeiro segue em preparação.
+- Novos slides: A nota não saiu, Você entende ou executa?, Clicar × entender, Cultura e sistema, O contrato é lido por todos, O que não foi registrado, A resposta estava antes, O compromisso.
+- Botão "Compartilhar link" (só na versão interna): copia sempre o link do cliente.html, com mensagem de orientação editável.
+- Roteiro e notas do apresentador entregues à parte (Workshop_Next01_roteiro_e_notas_INTERNO.docx), fora dos HTMLs.
+- PDF: o manual completo agora começa pela página Início; também há a opção Início na escolha do PDF.
+
 ## v2.59
 - Link do cliente: `cliente.html` gerado por `build_cliente.py` (Início, Quem somos, Apresentação, Funcionalidade dos menus, Guia Prático, Contatos e PDF; sem Dúvidas frequentes). `index.html` segue como versão interna NEXT, com selo "Versão interna NEXT".
 - Versão PDF por tipo: `#/imprimir` agora abre a escolha (manual completo, Quem somos, cada módulo, cada área do Guia, Contatos); `#/imprimir/tudo` imprime tudo.
