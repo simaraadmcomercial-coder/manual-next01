@@ -1,5 +1,11 @@
 # Versões do Manual Next01
 
+## v2.77
+- Link principal (Render master) volta a abrir a versão completa da equipe, com os botões no cabeçalho ao lado de "Versão PDF" e os dois botões vermelhos no canto. Sem senha para ver os botões. O link do cliente é cliente.html. Texto do botão Compartilhar link em branco.
+
+## v2.76
+- Acesso da equipe mais fácil: abrir o link principal terminando em /#/equipe pede a senha na hora e libera tudo (botões vermelhos, selo e compartilhar).
+
 ## v2.75
 - Link principal (Render master): abre como cliente; a equipe clica em "Equipe" no rodapé, digita a senha uma vez e passa a ver tudo (selo, Compartilhar link, Material do apresentador) naquele aparelho. "Sair do modo equipe" na janela de compartilhar.
 - Link do cliente = cliente.html (sempre versão do cliente, sem nenhum material interno). "Compartilhar link" copia o endereço de cliente.html.

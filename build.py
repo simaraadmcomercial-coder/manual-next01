@@ -10,7 +10,7 @@ cli = src.replace('const CLIENTE = false;', 'const CLIENTE = true;', 1)
 cli, n = re.subn(r'/\*APRES-INI\*/.*?/\*APRES-FIM\*/', 'const APRES = null;', cli, flags=re.S)
 assert n == 1
 open('cliente.html', 'w', encoding='utf-8').write(cli)
-# index.html (link principal): abre como cliente; a equipe desbloqueia com a senha (rodapé 'Equipe') e vê tudo
-mas = src.replace('const CLIENTE = false;', "const CLIENTE = (() => { try { return localStorage.getItem('nx_team') !== '1'; } catch (e) { return true; } })();", 1)
-open('index.html', 'w', encoding='utf-8').write(mas)
-print('gerados cliente.html (cliente) e index.html (principal, desbloqueio da equipe) a partir de', src_name)
+# index.html (link principal / Render master): versão completa da equipe, com todos os botões.
+# O PDF do apresentador segue criptografado (só abre com a senha); o link enviado ao cliente é cliente.html.
+open('index.html', 'w', encoding='utf-8').write(src)
+print('gerados cliente.html (cliente) e index.html (principal, completo) a partir de', src_name)

@@ -134,6 +134,7 @@ main{padding-block:24px 56px}
 
 .dbtn2.dint{background:#CD1D50;color:#fff;border-color:#CD1D50;font-weight:700}@media print{.dint{display:none!important}}
 #idock{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#idock button{border:0;border-radius:999px;padding:12px 18px;background:#CD1D50;color:#fff;font:700 .95rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}@media print{#idock{display:none!important}}
+#shbtn{color:#fff!important;font-weight:700}
 #shp .box>div{display:flex;flex-direction:column;gap:12px}#shp[data-m=A] #shB,#shp[data-m=B] #shA{display:none}
 .dgears{position:absolute;left:250px;width:1100px;top:455px}.dg3{bottom:auto!important;height:250px;top:170px!important}
 .gr.a{animation:grA 24s linear infinite}.gr.b{animation:grB 24s linear infinite}@keyframes grA{to{transform:rotate(360deg)}}@keyframes grB{to{transform:rotate(-360deg)}}
@@ -1748,6 +1749,7 @@ if (CLIENTE && APRES) {
   const f = document.querySelector('footer.ver'); const a = document.createElement('a'); a.href = '#'; a.textContent = ' · Equipe'; a.style.cssText = 'color:inherit;opacity:.5;text-decoration:none;font-size:.8em'; f.appendChild(a);
   a.onclick = async e => { e.preventDefault(); const pw = prompt('Senha da equipe NEXT:'); if (!pw) return;
     try { const u8 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0)); const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u8(APRES.s), iterations: APRES.i, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(APRES.v) }, key, u8(APRES.d)); try { localStorage.setItem('nx_team', '1'); } catch (x) {} location.reload(); } catch (x) { alert('Senha incorreta.'); } };
+  if (/^#\/equipe/.test(location.hash)) { location.hash = '#/inicio'; setTimeout(() => a.click(), 400); }
 }
 
 function route() {
