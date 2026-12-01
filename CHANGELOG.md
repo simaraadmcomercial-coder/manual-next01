@@ -1,5 +1,17 @@
 # Versões do Manual Next01
 
+## v2.64
+- O selo "Versão interna NEXT" agora é um botão: abre o painel de compartilhar link (que também tem "Abrir como cliente").
+
+## v2.63
+- Revisão final dos slides: Ciclo de vida da O.S. e Contratos de evento também ficaram só com orientações (sem passo a passo).
+
+## v2.62
+- Apresentação sem slides de "como fazer": os de passo a passo (contrato, assinatura, O.S., emissão de notas, medição, obras) viraram slides de lógica orientativa (27 slides). Encerrar × Inativar agora traz só as orientações. O passo a passo fica no Manual e no Guia Prático, com links em cada slide.
+
+## v2.61
+- Apresentação em tela cheia: avançar/voltar (setas, botões e lista) não sai mais da tela cheia.
+
 ## v2.60
 - Apresentação refeita como workshop: novo visual (palco escuro, tipografia grande), 28 slides com abertura, introdução, desenvolvimento por área e encerramento. Slides de campos (contrato e O.S.) saíram (ficam no Manual). Slide do Financeiro segue em preparação.
 - Novos slides: A nota não saiu, Você entende ou executa?, Clicar × entender, Cultura e sistema, O contrato é lido por todos, O que não foi registrado, A resposta estava antes, O compromisso.
