@@ -1,5 +1,14 @@
 # Versões do Manual Next01
 
+## v2.74
+- Botão "Material do apresentador (PDF)" agora abre uma janela própria (só senha + Baixar PDF com notas). "Compartilhar link" abre a janela de compartilhamento separada.
+
+## v2.73
+- Versão interna: dois botões vermelhos fixos no canto da tela, visíveis em qualquer página (Compartilhar link e Material do apresentador PDF). Não existem na versão do cliente nem na impressão.
+
+## v2.72
+- Versão interna: botões vermelhos "Compartilhar link" e "Material do apresentador (PDF)" direto na barra da Apresentação (não aparecem para o cliente nem na impressão).
+
 ## v2.71
 - Apresentação: dois slides de fechamento. "Trabalho em equipe" (engrenagens das seis áreas girando + frase de impacto) e "Como seguir daqui" (Workshop pensa no processo / Manual onde está e como usar / Guia como executar a rotina; ler com atenção e executar com compromisso e responsabilidade; área que não executa interfere na próxima; contato). Contato saiu do slide "O compromisso" para o último slide. 31 slides; roteiro e PDF do apresentador atualizados.
 

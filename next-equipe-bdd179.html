@@ -132,6 +132,9 @@ main{padding-block:24px 56px}
 .dgc{border-radius:18px;padding:28px 26px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.14);border-top:7px solid var(--c);display:flex;flex-direction:column;gap:14px}
 .dgc h3{font-size:31px;line-height:1.15;color:#fff}.dgc .dwho{font-size:17px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--c)}.dgc p{font-size:24px;line-height:1.4;color:#D2DCFA}
 
+.dbtn2.dint{background:#CD1D50;color:#fff;border-color:#CD1D50;font-weight:700}@media print{.dint{display:none!important}}
+#idock{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#idock button{border:0;border-radius:999px;padding:12px 18px;background:#CD1D50;color:#fff;font:700 .95rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}@media print{#idock{display:none!important}}
+#shp .box>div{display:flex;flex-direction:column;gap:12px}#shp[data-m=A] #shB,#shp[data-m=B] #shA{display:none}
 .dgears{position:absolute;left:250px;width:1100px;top:455px}.dg3{bottom:auto!important;height:250px;top:170px!important}
 .gr.a{animation:grA 24s linear infinite}.gr.b{animation:grB 24s linear infinite}@keyframes grA{to{transform:rotate(360deg)}}@keyframes grB{to{transform:rotate(-360deg)}}
 .dgsub{position:absolute;left:0;right:0;top:740px;text-align:center;font-size:40px;color:#C9D3F2;font-weight:500}.dgsub b{color:#F8DC5A}
@@ -1692,7 +1695,7 @@ function deckBody(n) {
     + `<div class="dlk"><b>Aprofundar no manual:</b>${(SLINKS[t] || []).concat(ex).filter(l => !(CLIENTE && l[1] === '#/faq')).map(l => `<a href="${l[1]}">${l[0]} →</a>`).join('')}</div>`
     + `<div class="dctl"><a class="dbtn ${n > 1 ? '' : 'off'}" href="#/apresentacao/${n - 1}" aria-label="Slide anterior">←</a><span class="dcount">${n} / ${SLIDES.length} · ${t}</span><a class="dbtn ${n < SLIDES.length ? '' : 'off'}" href="#/apresentacao/${n + 1}" aria-label="Próximo slide">→</a>`
     + `<select id="dsel" aria-label="Ir para o slide">${SLIDES.map((s, i) => `<option value="${i + 1}" ${i + 1 === n ? 'selected' : ''}>${i + 1}. ${s.t}</option>`).join('')}</select>`
-    + `<button class="dbtn2" id="dfs">Tela cheia</button><button class="dbtn2" id="dpdf">Baixar PDF</button></div></div>`;
+    + `<button class="dbtn2" id="dfs">Tela cheia</button><button class="dbtn2" id="dpdf">Baixar PDF</button>${CLIENTE ? '' : '<button class="dbtn2 dint" id="dshare" type="button">Compartilhar link</button><button class="dbtn2 dint" id="dnotes" type="button">Material do apresentador (PDF)</button>'}</div></div>`;
 }
 function deckFit() { const w = $('#swrap'); if (!w) return; const st = w.firstElementChild; const k = w.clientWidth / 1600; st.style.transform = `scale(${k})`; w.style.height = (900 * k) + 'px'; }
 function deckPdf() {
@@ -1712,11 +1715,12 @@ if (!CLIENTE) {
   const MSG = lk => `Olá! Segue o link do Manual Next01, com a apresentação, as funcionalidades de cada menu e o guia prático da rotina:\n\n${lk}\n\nComo usar: comece pela página inicial e navegue pelo menu do alto. Para imprimir ou salvar em PDF, clique em "Versão PDF" e escolha só a parte que precisar. Qualquer dúvida, é só falar com a gente.`;
   const base = () => new URL('./', location.href).href.replace(/[^/]*$/, ''); // pasta do site: o link do cliente é o endereço principal, sem nome de arquivo
   const box = document.createElement('div'); box.id = 'shp'; box.hidden = true;
-  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div><hr style="border:0;border-top:1px solid #E1E6F2;width:100%"><label for="shpw">Material do apresentador (só equipe NEXT)</label><div class="row"><input id="shpw" type="password" placeholder="Senha da equipe" style="flex:2;min-width:160px"><button type="button" id="shdl" class="sec">Baixar PDF com notas</button></div><div class="ok" id="shdok"></div></div>`;
+  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><div id="shA"><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div></div><div id="shB"><h3>Material do apresentador</h3><p style="margin:0;color:#5B6785;font-size:.9rem">Só equipe NEXT: PDF com os slides e as notas de fala, para imprimir.</p><label for="shpw">Senha da equipe</label><div class="row"><input id="shpw" type="password" placeholder="Senha da equipe" style="flex:2;min-width:160px"><button type="button" id="shdl" class="sec">Baixar PDF com notas</button></div><div class="ok" id="shdok"></div></div>`;
   document.body.appendChild(box);
   const upd = () => { const lk = base() + SHARE[+$('#shw').value][0]; $('#shl').value = lk; $('#shm').value = MSG(lk); $('#shok').textContent = ''; };
   const copy = async t => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); } $('#shok').textContent = 'Copiado! Agora é só colar.'; };
   $('#shbtn').hidden = false;
+  { const d = document.createElement('div'); d.id = 'idock'; d.innerHTML = '<button type="button" id="dshare2">Compartilhar link</button><button type="button" id="dnotes2">Material do apresentador (PDF)</button>'; document.body.appendChild(d); }
   $('#tagint').onclick = () => $('#shbtn').click();
   $('#shop').onclick = () => window.open($('#shl').value, '_blank');
   $('#shdl').onclick = async () => {
@@ -1731,7 +1735,8 @@ if (!CLIENTE) {
       o.textContent = 'Download iniciado.';
     } catch (e) { o.style.color = '#CD1D50'; o.textContent = 'Senha incorreta.'; }
   };
-  $('#shbtn').onclick = () => { const h = location.hash; const i = SHARE.findIndex(x => h && h.startsWith(x[0]) && x[0] !== '#/inicio'); $('#shw').value = String(i >= 0 ? i : 0); upd(); box.hidden = false; };
+  $('#shbtn').onclick = () => { box.dataset.m = 'A'; const h = location.hash; const i = SHARE.findIndex(x => h && h.startsWith(x[0]) && x[0] !== '#/inicio'); $('#shw').value = String(i >= 0 ? i : 0); upd(); box.hidden = false; };
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#dshare,#dnotes,#dshare2,#dnotes2'); if (!t) return; $('#shbtn').click(); if (t.id === 'dnotes' || t.id === 'dnotes2') { box.dataset.m = 'B'; setTimeout(() => $('#shpw').focus(), 50); } });
   $('#shw').onchange = upd; $('#shc').onclick = () => copy($('#shl').value); $('#shcm').onclick = () => copy($('#shm').value);
   box.querySelector('.x').onclick = () => { box.hidden = true; }; box.onclick = e => { if (e.target === box) box.hidden = true; };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
