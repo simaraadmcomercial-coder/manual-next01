@@ -1,5 +1,8 @@
 # Versões do Manual Next01
 
+## v2.71
+- Apresentação: dois slides de fechamento. "Trabalho em equipe" (engrenagens das seis áreas girando + frase de impacto) e "Como seguir daqui" (Workshop pensa no processo / Manual onde está e como usar / Guia como executar a rotina; ler com atenção e executar com compromisso e responsabilidade; área que não executa interfere na próxima; contato). Contato saiu do slide "O compromisso" para o último slide. 31 slides; roteiro e PDF do apresentador atualizados.
+
 ## v2.70
 - Apresentação: Financeiro deixou de ser "em preparação". Divisor da área + slide "O Financeiro: o espelho do caixa" com as orientações do módulo (cadastros, origem dos títulos, remessa de boletos, baixa/conciliação, duplicidade em evento). Apresentação agora com 29 slides; roteiro e PDF do apresentador renumerados.
 

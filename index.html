@@ -131,6 +131,11 @@ main{padding-block:24px 56px}
 .dgrid{position:absolute;left:70px;right:70px;top:200px;bottom:290px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
 .dgc{border-radius:18px;padding:28px 26px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.14);border-top:7px solid var(--c);display:flex;flex-direction:column;gap:14px}
 .dgc h3{font-size:31px;line-height:1.15;color:#fff}.dgc .dwho{font-size:17px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--c)}.dgc p{font-size:24px;line-height:1.4;color:#D2DCFA}
+
+.dgears{position:absolute;left:250px;width:1100px;top:455px}.dg3{bottom:auto!important;height:250px;top:170px!important}
+.gr.a{animation:grA 24s linear infinite}.gr.b{animation:grB 24s linear infinite}@keyframes grA{to{transform:rotate(360deg)}}@keyframes grB{to{transform:rotate(-360deg)}}
+.dgsub{position:absolute;left:0;right:0;top:740px;text-align:center;font-size:40px;color:#C9D3F2;font-weight:500}.dgsub b{color:#F8DC5A}
+.dfinal{position:absolute;left:110px;right:110px;top:450px;text-align:center}.dfinal p{font-size:40px;line-height:1.3;color:#fff;font-weight:500}.dfinal b{color:#fff;font-weight:800}.dfinal em{font-style:normal;color:#F8DC5A;font-weight:800}.dfinal .dfs{margin-top:20px;font-size:30px;color:#FF8FA8}
 .dcommit{position:absolute;left:90px;right:90px;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .dcommit div{border-radius:16px;padding:22px 24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-top:6px solid #F8DC5A;font-size:27px;line-height:1.3;font-weight:600;color:#fff}
 .dcommit b{display:block;font-size:46px;color:#F8DC5A;margin-bottom:6px}
@@ -1432,6 +1437,10 @@ const dhub = () => {
 
 const dcv = () => `<div class="dcover dcv"><img class="dlogo" src="${LOGO}" alt="Next01"><div class="dkick">Workshop Next01</div><h1>Você não só clica.<br><em>Você alimenta a empresa.</em></h1><p class="dcs">A lógica do Next01: cada registro é o ponto de partida de outra pessoa.</p><i class="dcbar"></i></div>`;
 const dq = (kick, h, sub, cls) => `<div class="dq ${cls || ''}"><img class="dqlogo" src="${LOGO}" alt="Next01"><div class="dkick">${kick}</div><h1>${h}</h1><i class="dbar"></i>${sub ? `<p class="dsub">${sub}</p>` : ''}</div>`;
+
+const dgears = () => { const R = 60, n = 12, ro = 70, ri = 53; const g = (cx, rot) => { let p = ''; for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n, w = Math.PI / n * 0.5, pt = (r, t) => (cx + r * Math.cos(t)).toFixed(1) + ',' + (80 + r * Math.sin(t)).toFixed(1); p += (i ? 'L' : 'M') + pt(ri, a - w * 1.3) + 'L' + pt(ro, a - w * 0.7) + 'L' + pt(ro, a + w * 0.7) + 'L' + pt(ri, a + w * 1.3); } return p + 'Z'; };
+ const L = ['Cadastro', 'Orçamento', 'Contrato', 'Operacional', 'Faturamento', 'Financeiro'];
+ return `<svg class="dgears" viewBox="0 0 740 160">${L.map((x, i) => `<g><g class="gr ${i % 2 ? 'b' : 'a'}" style="transform-origin:${70 + i * 120}px 80px"><path d="${g(70 + i * 120, i % 2 ? Math.PI / n : 0)}" fill="${DKC[i]}"/><circle cx="${70 + i * 120}" cy="80" r="40" fill="#0A1130"/></g><text x="${70 + i * 120}" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${x}</text></g>`).join('')}</svg>`; };
 const dask = q => `<div class="dask"><i>Para pensar</i><p>${q}</p></div>`;
 const dvs = (a, b) => `<div class="dvs"><div class="dvp" style="--c:${a.c}"><h3>${a.h}</h3><ul>${a.l.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="dvx">×</div><div class="dvp" style="--c:${b.c}"><h3>${b.h}</h3><ul>${b.l.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
 const dgrid = a => `<div class="dgrid" style="--n:${a.length}">${a.map((x, i) => `<div class="dgc" style="--c:${DKC[i % 6]}"><span class="dwho">${x.w}</span><h3>${x.h}</h3><p>${x.t}</p></div>`).join('')}</div>`;
@@ -1629,7 +1638,12 @@ const SLIDES = [
    { w: 'Boletos', h: 'Remessa ao banco', t: 'Os boletos já saem emitidos pelo Faturamento. O Financeiro envia a remessa ao banco para validar e avisa o Faturamento se algum der erro.' },
    { w: 'No dia a dia', h: 'Baixar e conciliar', t: 'A baixa diária, conforme o extrato, mantém o saldo real. As baixas geram os movimentos do Caixa e banco.' }]) + dnote('Atenção à duplicidade em evento: se identificar, fale com o Faturamento ou o Comercial para entender o motivo e cancelar e refazer, ou corrigir.') },
  { t: 'Encerramento', r: () => dhd('EM RESUMO', 'A sequência que sustenta a rotina') + `<div class="dsum">${['Cadastro', 'Orçamento', 'Contrato', 'Operacional', 'Faturamento', 'Financeiro'].map((x, i) => `<span style="background:${DKC[i]};color:#0A1130">${x}</span>`).join('<i>→</i>')}</div>` + dnote('Cadastro correto, contrato bem preenchido e programação em dia: o resto do fluxo acontece com menos retrabalho.') },
- { t: 'O compromisso', r: () => dq('O que fica', 'A qualidade do processo é a qualidade <em>do que eu registro.</em>', '', 'alto') + `<div class="dcommit"><div><b>1</b>Registro certo, na hora certa.</div><div><b>2</b>Penso em quem recebe depois de mim.</div><div><b>3</b>Se algo travar, aviso a área responsável.</div></div><div class="dcontact" style="text-align:center"><b>Dúvidas? Abra um chamado</b><p>${CONTATOS.email} · ${CONTATOS.tels.map(t => t[0]).join(' · ')}</p></div>` }
+ { t: 'O compromisso', r: () => dq('O que fica', 'A qualidade do processo é a qualidade <em>do que eu registro.</em>', '', 'alto') + `<div class="dcommit"><div><b>1</b>Registro certo, na hora certa.</div><div><b>2</b>Penso em quem recebe depois de mim.</div><div><b>3</b>Se algo travar, aviso a área responsável.</div></div>` },
+ { t: 'Trabalho em equipe', r: () => dq('Trabalho em equipe', 'Uma engrenagem parada <em>trava a máquina inteira.</em>', '', 'alto') + dgears() + '<p class="dgsub">Sozinhos, fazemos peças. <b>Juntos, fazemos a empresa girar.</b></p>' },
+ { t: 'Como seguir daqui', r: () => dhd('COMO SEGUIR DAQUI', 'Cada material tem o seu papel') + dgrid([
+   { w: 'O Workshop', h: 'Apresentação', t: 'Ensina a <b>pensar no processo</b>.' },
+   { w: 'O Manual', h: 'Funcionalidade dos menus', t: 'Ensina <b>onde está</b> e <b>como usar</b>.' },
+   { w: 'O Guia Prático', h: 'Passo a Passo', t: 'Orienta <b>como executar a rotina</b>.' }]).replace('class="dgrid"', 'class="dgrid dg3"') + `<div class="dfinal"><p>Leia o <b>Manual</b> e o <b>Guia Prático</b> com atenção e execute cada serviço com <em>compromisso e responsabilidade</em>.</p><p class="dfs">Quando uma área deixa de executar, ela interfere na execução da próxima.</p></div><div class="dcontact" style="text-align:center"><b>Dúvidas? Abra um chamado</b><p>${CONTATOS.email} · ${CONTATOS.tels.map(t => t[0]).join(' · ')}</p></div>` }
 ];
 
 const L3 = id => [['Entender', `#/menus/${id}/entender`], ['Conhecer as telas', `#/menus/${id}/conhecer`], ['Fazer', `#/menus/${id}/fazer`]];
