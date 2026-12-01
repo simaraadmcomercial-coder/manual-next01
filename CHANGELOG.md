@@ -1,5 +1,8 @@
 # Versões do Manual Next01
 
+## v2.57
+- Guia Prático Financeiro: cadastros, contas a receber e a pagar, boletos, caixa e conciliação, reabrir/cancelar/excluir.
+
 ## v2.56
 - Nova página inicial (abre ao entrar no link e ao clicar no logo): Manual Next01, "Se você chegou agora" (Workshop, Manual e Guia Prático) com atalhos e botão para Quem somos. O bloco saiu de Quem somos.
 
