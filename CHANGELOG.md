@@ -1,5 +1,17 @@
 # Versões do Manual Next01
 
+## v2.67
+- Novo slide 20 "Antes de faturar: conferências e travas" (O.S. em aberto no mês, instalações pendentes, travas da medição, nada retroativo depois de gerada, caso atípico). Apresentação agora com 28 slides; roteiro do apresentador renumerado.
+
+## v2.66
+- Slide "O gestor da operação": reprogramação do que ficou sem fazer (supervisor, inclusão avulsa na próxima rota ou devolve ao Comercial). Notas do apresentador atualizadas.
+
+## v2.65
+- Endereço principal (index.html) agora é a VERSÃO DO CLIENTE. A versão interna NEXT passou para um endereço reservado (next-equipe-XXXXXX.html, noindex).
+- "Compartilhar link" copia o endereço principal do site (sem nome de arquivo).
+- Painel interno: baixar o PDF do apresentador (mesmos slides + notas), protegido por senha (arquivo criptografado, só existe na versão interna).
+- build.py (substitui build_cliente.py): gera index.html e cliente.html a partir do arquivo interno.
+
 ## v2.64
 - O selo "Versão interna NEXT" agora é um botão: abre o painel de compartilhar link (que também tem "Abrir como cliente").
 

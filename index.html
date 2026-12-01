@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manual Next01</title>
@@ -516,7 +517,8 @@ const LAYERS = [['entender','Entender','ent'],['conhecer','Conhecer a tela','con
 
 // Conteúdo do manual. Para evoluir: preencher CONTENT[id] de cada item do menu.
 // Item: { subs:[{t, path, ent:[texto], nota, img:{src, alt, pins:[[x%, y%, 'Título', 'Explicação']]}, steps:[{t, s:[]}], tips:[]}], feat:[índices de legacy FEATS] }
-const CLIENTE = false; // build_cliente.py gera cliente.html com true
+const CLIENTE = true; // build.py gera index.html e cliente.html (versão do cliente) com true
+const APRES = null;
 // Roteiro narrativo e notas do apresentador NÃO ficam neste arquivo: são entregues à parte (material interno NEXT).
 const VERSION = '1.0';
 const SECTIONS = [['quem','Quem somos'],['apresentacao','Apresentação'],['menus','Funcionalidade dos menus'],['areas','Guia Prático - Passo a Passo'],['faq','Dúvidas frequentes'],['contatos','Contatos']].filter(s => !(CLIENTE && s[0] === 'faq'));
@@ -1583,7 +1585,7 @@ const SLIDES = [
    { w: 'Planeja', h: 'Analisa a demanda', t: 'Vê o que foi contratado e precisa ser executado, por data e rota.' },
    { w: 'Distribui', h: 'Organiza a equipe', t: 'Gera a ordem de serviço e a entrega à equipe, impressa ou pelo APP.' },
    { w: 'Acompanha', h: 'Garante o registro', t: 'A execução precisa ser apontada: realizado ou não, horários e quilometragem.' },
-   { w: 'Finaliza', h: 'Libera o faturamento', t: 'Só a O.S. finalizada libera o que será faturado.' }]) + dnote('No fim do dia, o que ficou sem fazer volta para o Comercial, para encaixar na próxima data possível. O passo a passo está no Manual e no Guia Prático.') },
+   { w: 'Finaliza', h: 'Libera o faturamento', t: 'Só a O.S. finalizada libera o que será faturado.' }]) + dnote('No fim do dia, o que ficou sem fazer, o supervisor reprograma por inclusão avulsa ao gerar a próxima rota, ou devolve ao Comercial, para encaixar na próxima data possível, com a orientação do supervisor. O passo a passo está no Manual e no Guia Prático.') },
  { t: 'O que não foi registrado, o sistema não vê', r: () => dhd('EXECUÇÃO FORA DO SISTEMA', 'Quem autoriza é 100% responsável') + dchn([
    { h: 'Serviço feito por fora', t: 'Sem programação e sem O.S.', k: 'no' },
    { h: 'O sistema não rastreia', t: 'Serviço não programado não aparece na análise.', k: 'no', brk: true },
@@ -1593,7 +1595,12 @@ const SLIDES = [
    { w: 'Analisa', h: 'Só o que foi executado', t: 'A análise traz apenas o que está vinculado a uma O.S. finalizada, no período do Dia de fechamento.' },
    { w: 'Emite', h: 'Nota ou fatura', t: 'Confira os dados, o financeiro e as tributações, de acordo com o cadastro da empresa.' },
    { w: 'Envia', h: 'E acompanha', t: 'Salve os PDFs no servidor da empresa, envie ao cliente e acompanhe o recebimento.' }]) + dnote('A Análise de faturamento é uma tela viva: muda a cada pesquisa, conforme o Comercial e a O.S. O passo a passo está no Manual e no Guia Prático.') },
-  { t: 'Medição: o cliente aprova antes', r: () => dhd('GESTÃO DE MEDIÇÃO', 'Quando o cliente precisa conferir antes de a nota ser emitida') + dgrid([
+  { t: 'Antes de faturar: conferências e travas', r: () => dhd('ANTES DE FATURAR', 'Conferir antes de começar e conhecer as travas da medição') + dgrid([
+   { w: 'Antes de iniciar', h: 'Conferir o mês de referência', t: 'Em Serviços › Ordem de serviço, veja se há algo em aberto. Em Faturamento, pesquise Contratos para faturar e veja se há instalações pendentes.' },
+   { w: 'Trava da medição', h: 'Sem instalação', t: 'Contrato com instalação pendente não vem para gerar medição e não aparece na análise de faturamento.' },
+   { w: 'Trava da medição', h: 'O.S. em aberto', t: 'Com ordem de serviço aberta, a medição não é liberada para gerar.' },
+   { w: 'Depois de gerada', h: 'Nada retroativo', t: 'Gerada a medição, não se lança nenhum retorno de O.S. retroativo.' }]) + dnote('Caso atípico ou alguma particularidade: comunique o Faturamento para tratativa. Pode ser o cancelamento da medição, se não houver notas, ou o estudo de uma medição complementar.') },
+ { t: 'Medição: o cliente aprova antes', r: () => dhd('GESTÃO DE MEDIÇÃO', 'Quando o cliente precisa conferir antes de a nota ser emitida') + dgrid([
    { w: 'Congela', h: 'O período', t: 'A medição reúne o que foi executado no período para o cliente conferir.' },
    { w: 'Cliente decide', h: 'Aprova ou recusa', t: 'Se o envio for manual ou sem resposta, a liberação para faturar é manual.' },
    { w: 'Só então', h: 'Fatura', t: 'A análise mostra a medição aprovada e a nota ou a fatura pode ser emitida.' }]) + dnote('Quem define se há medição é o contrato. Por isso o Comercial precisa deixar essa informação correta.') },
@@ -1648,6 +1655,7 @@ Object.assign(SLINKS, {
  'Fechou o contrato, e agora?': L3('contrato').concat([['Guia Prático: Comercial', '#/areas/comercial']]),
  'O gestor da operação': L3('servicos').concat([['Guia Prático: Operacional', '#/areas/operacional']]),
  'Faturamento: da análise ao envio': L3('faturamento').concat([['Guia Prático: Faturamento', '#/areas/faturamento']]),
+ 'Antes de faturar: conferências e travas': L3('faturamento').concat([['Guia Prático: Faturamento', '#/areas/faturamento']]),
  'Medição: o cliente aprova antes': L3('faturamento').concat([['Guia Prático: Faturamento', '#/areas/faturamento']]),
  'Contratos de obra: quem faz o quê': [['Guia Prático: Comercial', '#/areas/comercial'], ['Guia Prático: Faturamento', '#/areas/faturamento']]
 });
@@ -1678,15 +1686,27 @@ if (!CLIENTE) $('#tagint').hidden = false;
 if (!CLIENTE) {
   const SHARE = [['#/inicio', 'Manual completo (página inicial)'], ['#/apresentacao/1', 'Apresentação'], ['#/quem', 'Quem somos'], ['#/menus', 'Funcionalidade dos menus'], ['#/areas', 'Guia Prático - Passo a Passo'], ['#/contatos', 'Contatos'], ['#/imprimir', 'Versão PDF']];
   const MSG = lk => `Olá! Segue o link do Manual Next01, com a apresentação, as funcionalidades de cada menu e o guia prático da rotina:\n\n${lk}\n\nComo usar: comece pela página inicial e navegue pelo menu do alto. Para imprimir ou salvar em PDF, clique em "Versão PDF" e escolha só a parte que precisar. Qualquer dúvida, é só falar com a gente.`;
-  const base = () => new URL('cliente.html', location.href).href;
+  const base = () => new URL('./', location.href).href.replace(/[^/]*$/, ''); // pasta do site: o link do cliente é o endereço principal, sem nome de arquivo
   const box = document.createElement('div'); box.id = 'shp'; box.hidden = true;
-  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div></div>`;
+  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div><hr style="border:0;border-top:1px solid #E1E6F2;width:100%"><label for="shpw">Material do apresentador (só equipe NEXT)</label><div class="row"><input id="shpw" type="password" placeholder="Senha da equipe" style="flex:2;min-width:160px"><button type="button" id="shdl" class="sec">Baixar PDF com notas</button></div><div class="ok" id="shdok"></div></div>`;
   document.body.appendChild(box);
   const upd = () => { const lk = base() + SHARE[+$('#shw').value][0]; $('#shl').value = lk; $('#shm').value = MSG(lk); $('#shok').textContent = ''; };
   const copy = async t => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); } $('#shok').textContent = 'Copiado! Agora é só colar.'; };
   $('#shbtn').hidden = false;
   $('#tagint').onclick = () => $('#shbtn').click();
   $('#shop').onclick = () => window.open($('#shl').value, '_blank');
+  $('#shdl').onclick = async () => {
+    const o = $('#shdok'); o.style.color = '#00A859';
+    if (!APRES) { o.style.color = '#CD1D50'; o.textContent = 'O material do apresentador não está nesta versão.'; return; }
+    try {
+      const u8 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode($('#shpw').value), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u8(APRES.s), iterations: APRES.i, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const pdf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(APRES.v) }, key, u8(APRES.d));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' })); a.download = 'Workshop_Next01_apresentador_INTERNO.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      o.textContent = 'Download iniciado.';
+    } catch (e) { o.style.color = '#CD1D50'; o.textContent = 'Senha incorreta.'; }
+  };
   $('#shbtn').onclick = () => { const h = location.hash; const i = SHARE.findIndex(x => h && h.startsWith(x[0]) && x[0] !== '#/inicio'); $('#shw').value = String(i >= 0 ? i : 0); upd(); box.hidden = false; };
   $('#shw').onchange = upd; $('#shc').onclick = () => copy($('#shl').value); $('#shcm').onclick = () => copy($('#shm').value);
   box.querySelector('.x').onclick = () => { box.hidden = true; }; box.onclick = e => { if (e.target === box) box.hidden = true; };
