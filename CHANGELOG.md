@@ -1,5 +1,10 @@
 # Versões do Manual Next01
 
+## v2.59
+- Link do cliente: `cliente.html` gerado por `build_cliente.py` (Início, Quem somos, Apresentação, Funcionalidade dos menus, Guia Prático, Contatos e PDF; sem Dúvidas frequentes). `index.html` segue como versão interna NEXT, com selo "Versão interna NEXT".
+- Versão PDF por tipo: `#/imprimir` agora abre a escolha (manual completo, Quem somos, cada módulo, cada área do Guia, Contatos); `#/imprimir/tudo` imprime tudo.
+- Roteiro narrativo e notas do apresentador ficam fora dos HTMLs (material interno entregue à parte, por número de slide).
+
 ## v2.58
 - Guia Financeiro: duplicidade (falar com Faturamento/Comercial), aba Despesas no contrato e vínculo de despesa ao evento, guia Relatórios (receber, pagar, caixa e banco).
 - Guia Financeiro: boletos emitidos pelo Faturamento; Financeiro envia a remessa ao banco e avisa o Faturamento em caso de erro.

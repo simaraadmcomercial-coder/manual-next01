@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "*.md"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "*.md", "*.py", "index_v*.html"],
     "headers": [
       { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
     ]
