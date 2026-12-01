@@ -260,7 +260,7 @@ details.m>summary,details.full>summary{cursor:pointer;font-weight:600;list-style
   <button id="tagint" class="tagint" type="button" hidden title="Clique para compartilhar o link do cliente">Versão interna NEXT · compartilhar</button><button id="shbtn" class="pdf shb" type="button" hidden>Compartilhar link</button><a class="pdf" href="#/imprimir">Versão PDF</a>
 </div><div class="wrap"><nav id="nav" class="navr" aria-label="Seções do manual"></nav></div></header>
 <main id="app" class="wrap"></main>
-<footer class="wrap ver">Manual Next01 · versão 2.10</footer>
+<footer class="wrap ver">Manual Next01 · versão 1.0</footer>
 <script type="module">
 const MODS = [
  {nome:"Comercial", blocks:[
@@ -532,7 +532,7 @@ const APRES = {s:"B8DqaT/dMMrczkR5lfRQNw==",v:"sYKVbOh+HObAZz1A",i:200000,d:"bus
 /*APRES-FIM*/
 // Roteiro narrativo e notas do apresentador NÃO ficam neste arquivo: são entregues à parte (material interno NEXT).
 const VERSION = '1.0';
-const SECTIONS = [['quem','Quem somos'],['apresentacao','Apresentação'],['menus','Funcionalidade dos menus'],['areas','Guia Prático - Passo a Passo'],['faq','Dúvidas frequentes'],['contatos','Contatos']].filter(s => !(CLIENTE && s[0] === 'faq'));
+const SECTIONS = [['quem','Quem somos'],['apresentacao','Apresentação'],['menus','Funcionalidade dos menus'],['areas','Guia Prático - Passo a Passo'],['faq','Dúvidas frequentes'],['contatos','Contatos']];
 const AREAS_LIST = [
  {id:'comercial',t:'Comercial',d:'Proposta, contrato, assinatura e programação.'},
  {id:'apontamento',t:'Apontamento em campo',d:'Área de uso da equipe em campo, pelo APP.'},
@@ -1313,7 +1313,7 @@ function page(a, b, c) {
   if (a === 'areas' && b === 'comercial' && c) { const nm = c === 'primeiro' ? '1º Contato' : (COMERCIAL.find(z => z.id === c) || {}).t; if (nm) { const dd = c === 'primeiro' ? 'Por onde começa a rotina dentro do sistema.' : COMERCIAL.find(z => z.id === c).d; return `<a class="back" href="#/areas/comercial">← Comercial</a><div class="mhead col" style="--c:${COMCOR[c]}"><h1>${nm}</h1><p>${dd}</p></div><div class="layer">${c === 'primeiro' ? primeiroBody() : rotinaBody(c)}</div>`; } }
   if (a === 'areas') { const x = AREAS_LIST.find(z => z.id === b); return x ? `<a class="back" href="#/areas">← Guia Prático - Passo a Passo</a>${head(x.t, x.d)}<div class="layer">${areaBody(x)}</div>` : head('Guia Prático - Passo a Passo', 'Escolha a área para ver o passo a passo: por onde começar, o que preencher e como cada etapa se conecta à próxima.') + FRASE + areasTiles(); }
   if (a === 'apresentacao' || a === 'treino') return deckBody(b);
-  if (a === 'faq' && !CLIENTE) return head('Dúvidas frequentes') + `<div class="layer">${faqBody()}</div>`;
+  if (a === 'faq') return head('Dúvidas frequentes') + `<div class="layer">${faqBody()}</div>`;
   if (a === 'contatos') return head('Contatos') + contatosPage();
   if (a === 'chamados') return head('Contatos') + contatosPage();
   if (a === 'quem') return quemBody();
@@ -1328,7 +1328,7 @@ function pdfChooser() {
 <h2>Início e Quem somos</h2><ul class="tiles">${tile('inicio', 'Início', 'A página inicial do manual.')}${tile('quem', 'Quem somos', '')}</ul>
 <h2>Funcionalidade dos menus</h2><ul class="tiles">${tile('menus', 'Todos os módulos', 'Entender, conhecer as telas e fazer, de todos os módulos.')}${PDFMODS().map(i => tile('menus/' + i.id, i.t, i.d)).join('')}</ul>
 <h2>Guia Prático - Passo a Passo</h2><ul class="tiles">${tile('areas', 'Todas as áreas', 'O passo a passo de todas as áreas.')}${PDFAREAS().map(x => tile('areas/' + x.id, x.t, x.d)).join('')}</ul>
-<h2>Outros</h2><ul class="tiles">${CLIENTE ? '' : tile('faq', 'Dúvidas frequentes', '')}${tile('contatos', 'Contatos', '')}</ul></div>`;
+<h2>Outros</h2><ul class="tiles">${tile('faq', 'Dúvidas frequentes', '')}${tile('contatos', 'Contatos', '')}</ul></div>`;
 }
 function book(b, c) {
   printing = true;
@@ -1346,14 +1346,14 @@ function book(b, c) {
   const tudo = b === 'tudo';
   if (tudo) {
     toc = `<ol class="toc"><li>Início</li>${SECTIONS.filter(s => s[0] !== 'apresentacao').map(s => `<li>${s[1]}</li>`).join('')}</ol>`;
-    body = parts.inicio() + parts.quem() + parts.menus() + parts.areas() + (CLIENTE ? '' : parts.faq()) + parts.contatos();
+    body = parts.inicio() + parts.quem() + parts.menus() + parts.areas() + parts.faq() + parts.contatos();
   } else if (b === 'menus' && c) {
     const i = PDFMODS().find(x => x.id === c);
     if (i) { titulo = i.t; body = sec('Funcionalidade dos menus: ' + i.t, `<p class="d">${i.d}</p>${itemFull(i)}`); }
   } else if (b === 'areas' && c) {
     const x = PDFAREAS().find(z => z.id === c);
     if (x) { titulo = 'Guia Prático: ' + x.t; body = sec('Guia Prático: ' + x.t, `<p class="d">${x.d}</p>` + (x.id === 'comercial' ? comPrint() : areaBody(x))); }
-  } else if (parts[b] && !(CLIENTE && b === 'faq')) {
+  } else if (parts[b]) {
     titulo = b === 'inicio' ? 'Início' : (SECTIONS.find(s => s[0] === b) || [0, b])[1]; body = parts[b]();
   }
   if (!body) { printing = false; return pdfChooser(); }
@@ -1692,7 +1692,7 @@ function deckBody(n) {
   n = Math.min(Math.max(parseInt(n) || 1, 1), SLIDES.length); deckN = n;
   const t = SLIDES[n - 1].t, ex = [];
   return `<div class="deck" id="deck"><div class="swrap" id="swrap">${deckSlide(n)}</div>`
-    + `<div class="dlk"><b>Aprofundar no manual:</b>${(SLINKS[t] || []).concat(ex).filter(l => !(CLIENTE && l[1] === '#/faq')).map(l => `<a href="${l[1]}">${l[0]} →</a>`).join('')}</div>`
+    + `<div class="dlk"><b>Aprofundar no manual:</b>${(SLINKS[t] || []).concat(ex).map(l => `<a href="${l[1]}">${l[0]} →</a>`).join('')}</div>`
     + `<div class="dctl"><a class="dbtn ${n > 1 ? '' : 'off'}" href="#/apresentacao/${n - 1}" aria-label="Slide anterior">←</a><span class="dcount">${n} / ${SLIDES.length} · ${t}</span><a class="dbtn ${n < SLIDES.length ? '' : 'off'}" href="#/apresentacao/${n + 1}" aria-label="Próximo slide">→</a>`
     + `<select id="dsel" aria-label="Ir para o slide">${SLIDES.map((s, i) => `<option value="${i + 1}" ${i + 1 === n ? 'selected' : ''}>${i + 1}. ${s.t}</option>`).join('')}</select>`
     + `<button class="dbtn2" id="dfs">Tela cheia</button><button class="dbtn2" id="dpdf">Baixar PDF</button>${CLIENTE ? '' : '<button class="dbtn2 dint" id="dshare" type="button">Compartilhar link</button><button class="dbtn2 dint" id="dnotes" type="button">Material do apresentador (PDF)</button>'}</div></div>`;
@@ -1709,19 +1709,21 @@ function deckPdf() {
 /* ---------- roteador ---------- */
 $('#nav').innerHTML = SECTIONS.map(s => `<a href="#/${s[0]}">${s[1]}</a>`).join('');
 if (!CLIENTE) $('#tagint').hidden = false;
+
 /* ---------- compartilhar link (versão interna): copia sempre o link do CLIENTE ---------- */
 if (!CLIENTE) {
   const SHARE = [['#/inicio', 'Manual completo (página inicial)'], ['#/apresentacao/1', 'Apresentação'], ['#/quem', 'Quem somos'], ['#/menus', 'Funcionalidade dos menus'], ['#/areas', 'Guia Prático - Passo a Passo'], ['#/contatos', 'Contatos'], ['#/imprimir', 'Versão PDF']];
   const MSG = lk => `Olá! Segue o link do Manual Next01, com a apresentação, as funcionalidades de cada menu e o guia prático da rotina:\n\n${lk}\n\nComo usar: comece pela página inicial e navegue pelo menu do alto. Para imprimir ou salvar em PDF, clique em "Versão PDF" e escolha só a parte que precisar. Qualquer dúvida, é só falar com a gente.`;
-  const base = () => new URL('./', location.href).href.replace(/[^/]*$/, ''); // pasta do site: o link do cliente é o endereço principal, sem nome de arquivo
+  const base = () => new URL('./cliente.html', location.href).href; // pasta do site: o link do cliente é o endereço principal, sem nome de arquivo
   const box = document.createElement('div'); box.id = 'shp'; box.hidden = true;
-  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><div id="shA"><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div></div><div id="shB"><h3>Material do apresentador</h3><p style="margin:0;color:#5B6785;font-size:.9rem">Só equipe NEXT: PDF com os slides e as notas de fala, para imprimir.</p><label for="shpw">Senha da equipe</label><div class="row"><input id="shpw" type="password" placeholder="Senha da equipe" style="flex:2;min-width:160px"><button type="button" id="shdl" class="sec">Baixar PDF com notas</button></div><div class="ok" id="shdok"></div></div>`;
+  box.innerHTML = `<div class="box" role="dialog" aria-label="Compartilhar link"><button class="x" type="button" aria-label="Fechar">×</button><div id="shA"><h3>Compartilhar com o cliente</h3><p style="margin:0;color:#5B6785;font-size:.9rem">O link copiado é sempre o da <b>versão do cliente</b>, sem o material interno da NEXT.</p><label for="shw">O que compartilhar</label><select id="shw">${SHARE.map((x, i) => `<option value="${i}">${x[1]}</option>`).join('')}</select><label for="shl">Link</label><input id="shl" readonly><label for="shm">Mensagem de orientação (pode editar)</label><textarea id="shm"></textarea><div class="row"><button type="button" id="shc">Copiar link</button><button type="button" id="shcm" class="sec">Copiar mensagem + link</button><button type="button" id="shop" class="sec">Abrir como cliente</button></div><div class="ok" id="shok"></div><button type="button" id="shout" style="align-self:flex-start;background:none;border:0;color:#5B6785;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;padding:0">Sair do modo equipe neste aparelho</button></div><div id="shB"><h3>Material do apresentador</h3><p style="margin:0;color:#5B6785;font-size:.9rem">Só equipe NEXT: PDF com os slides e as notas de fala, para imprimir.</p><label for="shpw">Senha da equipe</label><div class="row"><input id="shpw" type="password" placeholder="Senha da equipe" style="flex:2;min-width:160px"><button type="button" id="shdl" class="sec">Baixar PDF com notas</button></div><div class="ok" id="shdok"></div></div>`;
   document.body.appendChild(box);
   const upd = () => { const lk = base() + SHARE[+$('#shw').value][0]; $('#shl').value = lk; $('#shm').value = MSG(lk); $('#shok').textContent = ''; };
   const copy = async t => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); } $('#shok').textContent = 'Copiado! Agora é só colar.'; };
   $('#shbtn').hidden = false;
   { const d = document.createElement('div'); d.id = 'idock'; d.innerHTML = '<button type="button" id="dshare2">Compartilhar link</button><button type="button" id="dnotes2">Material do apresentador (PDF)</button>'; document.body.appendChild(d); }
   $('#tagint').onclick = () => $('#shbtn').click();
+  $('#shout').onclick = () => { try { localStorage.removeItem('nx_team'); } catch (e) {} location.reload(); };
   $('#shop').onclick = () => window.open($('#shl').value, '_blank');
   $('#shdl').onclick = async () => {
     const o = $('#shdok'); o.style.color = '#00A859';
@@ -1743,6 +1745,13 @@ if (!CLIENTE) {
 }
 
 $('.ver').textContent = 'Manual Next01 · versão ' + VERSION;
+/* ---------- acesso da equipe no link principal: o cliente vê a versão do cliente; a equipe digita a senha uma vez ---------- */
+if (CLIENTE && APRES) {
+  const f = document.querySelector('footer.ver'); const a = document.createElement('a'); a.href = '#'; a.textContent = ' · Equipe'; a.style.cssText = 'color:inherit;opacity:.5;text-decoration:none;font-size:.8em'; f.appendChild(a);
+  a.onclick = async e => { e.preventDefault(); const pw = prompt('Senha da equipe NEXT:'); if (!pw) return;
+    try { const u8 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0)); const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u8(APRES.s), iterations: APRES.i, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(APRES.v) }, key, u8(APRES.d)); try { localStorage.setItem('nx_team', '1'); } catch (x) {} location.reload(); } catch (x) { alert('Senha incorreta.'); } };
+}
+
 function route() {
   const [, a, b, c] = location.hash.split('/');
   const isPrint = a === 'imprimir';

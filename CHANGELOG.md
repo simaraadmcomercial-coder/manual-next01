@@ -1,5 +1,11 @@
 # Versões do Manual Next01
 
+## v2.75
+- Link principal (Render master): abre como cliente; a equipe clica em "Equipe" no rodapé, digita a senha uma vez e passa a ver tudo (selo, Compartilhar link, Material do apresentador) naquele aparelho. "Sair do modo equipe" na janela de compartilhar.
+- Link do cliente = cliente.html (sempre versão do cliente, sem nenhum material interno). "Compartilhar link" copia o endereço de cliente.html.
+- Dúvidas frequentes agora aparece também para o cliente.
+- Rodapé volta a "Manual Next01 · versão 1.0" (fixo).
+
 ## v2.74
 - Botão "Material do apresentador (PDF)" agora abre uma janela própria (só senha + Baixar PDF com notas). "Compartilhar link" abre a janela de compartilhamento separada.
 
