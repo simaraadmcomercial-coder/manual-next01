@@ -1,5 +1,14 @@
 # Versões do Manual Next01
 
+## v2.56
+- Nova página inicial (abre ao entrar no link e ao clicar no logo): Manual Next01, "Se você chegou agora" (Workshop, Manual e Guia Prático) com atalhos e botão para Quem somos. O bloco saiu de Quem somos.
+
+## v2.55
+- Operacional: bloco "Rota pontual e mudança de programação" (confirmado).
+- Manual: novo módulo "Apontamento em campo" (em preparação; área de uso da equipe em campo, pelo APP) e submenu Programação no menu Contrato, com a imagem atualizada. Guia Prático: quadro "Apontamento em campo" (em preparação). Ordem: Apontamento em campo antes de Serviços (Manual e Guia); Programação antes de Manifesto de Resíduos no Comercial; ambos em preparação.
+- Operacional (revisão do Guia Prático): distribuir pelo APP (rota aparece no usuário; a empresa define quando a equipe vê os serviços do dia seguinte); registrar o realizado (horários, km, fotos em caso de não realização); Executar com chegada/saída, km e volume; Despesas só se for prática da empresa; finalização final do supervisor; comunicação do time de campo; atendimento avulso sem programação (obrigação de registrar). Slides do ciclo e Manual (Serviços) alinhados.
+- Quem somos: bloco "Se você chegou agora" (Workshop ensina a pensar no processo; Manual ensina onde está e como usar; Guia Prático orienta como executar a rotina).
+
 ## v2.54
 - Faturamento/Comercial: critérios de faturamento na Observação (interno) (documentos para validar nota, fotos para medição); Comercial avisa o Faturamento por e-mail/WhatsApp após fechar o contrato; detalhe da O.S. lançada manualmente antecipando a execução (duplica).
 - Correção: legendas dos pontos das telas mostravam ** literal; agora em negrito.
