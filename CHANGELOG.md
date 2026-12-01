@@ -1,5 +1,14 @@
 # Versões do Manual Next01
 
+## v2.70
+- Apresentação: Financeiro deixou de ser "em preparação". Divisor da área + slide "O Financeiro: o espelho do caixa" com as orientações do módulo (cadastros, origem dos títulos, remessa de boletos, baixa/conciliação, duplicidade em evento). Apresentação agora com 29 slides; roteiro e PDF do apresentador renumerados.
+
+## v2.69
+- Slide "A resposta estava antes" (Quando algo não aparece para faturar) movido para logo após a Medição (slide 22). Roteiro do apresentador renumerado.
+
+## v2.68
+- Encerrar × Inativar (slides e Guia Prático Faturamento/Comercial): obra = Comercial programa e encerra, Faturamento inativa no último faturamento; evento = normalmente o Comercial encerra e inativa (se o Faturamento fizer por último, avisa sobre as O.S.); só inativa sem retirada pendente; O.S. aberta não inativa.
+
 ## v2.67
 - Novo slide 20 "Antes de faturar: conferências e travas" (O.S. em aberto no mês, instalações pendentes, travas da medição, nada retroativo depois de gerada, caso atípico). Apresentação agora com 28 slides; roteiro do apresentador renumerado.
 
