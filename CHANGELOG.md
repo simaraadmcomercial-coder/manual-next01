@@ -1,5 +1,11 @@
 # Versões do Manual Next01
 
+## v2.79
+- Contrato de evento: faturar pelo contrato é só individual; faturamento agrupado só pela Análise de faturamento, que passa para a equipe de Faturamento.
+
+## v2.78
+- Guia Prático › Comercial › Contrato para Evento: novo quadro "Faturar o evento, encerrar e inativar" (quem fatura, botão Faturar, a tela da nota abre direto, não mudar o Financeiro da nota diferente do contrato, finalizar e enviar, encerrar x inativar). Regra do Financeiro reforçada também no Encerrar e inativar do Faturamento e no slide do Faturar.
+
 ## v2.77
 - Link principal (Render master) volta a abrir a versão completa da equipe, com os botões no cabeçalho ao lado de "Versão PDF" e os dois botões vermelhos no canto. Sem senha para ver os botões. O link do cliente é cliente.html. Texto do botão Compartilhar link em branco.
 
