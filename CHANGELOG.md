@@ -1,5 +1,21 @@
 # Versões do Manual Next01
 
+## v2.84
+- Ata: espaçamento confortável de volta (sem apertar para caber em uma folha). Grupo: 32 linhas em 2 páginas. Individual: página 1 (dados, conteúdo marcado), página 2 (declaração, dúvidas, assinaturas, entrega ao gestor), página 3 (dificuldades e treinamento aprofundado).
+
+## v2.83
+- Ata em grupo: conteúdo do encontro por nível (Apresentação ministrada; Guia Prático em passada rápida; demais itens apenas apresentados, leitura individual) + aviso de que cada usuário lê o manual do início ao fim, assina a ficha individual e entrega ao gestor. Coluna "Li tudo" removida.
+- Ata individual: aviso de como usar e nova página "Dificuldades e treinamento aprofundado" (onde teve dificuldade, o que não ficou claro, precisa de treinamento aprofundado, parecer do gestor).
+
+## v2.82
+- Lista de presença (grupo): o conteúdo lido vem em cima, e abaixo as linhas em branco para nomes (38 linhas, em 2 páginas, com cabeçalho repetido); observações e assinaturas no fim. A ficha individual continua em 1 página.
+
+## v2.81
+- Ata de treinamento: lista de presença e ficha individual agora trazem o conteúdo do manual do início ao fim (Início, Quem somos, Apresentação, todos os menus e módulos, áreas do Guia Prático, Dúvidas e Contatos) com caixinha de marcar; a lista de presença ganhou a coluna "Li tudo".
+
+## v2.80
+- Novo: Modelo de ata de participação no treinamento (#/ata): Lista de presença (grupo) e Ficha individual (preenche e entrega ao gestor, com declaração de compromisso). Imprime em 2 páginas A4. Acesso por link na página Início e em Versão PDF › Outros.
+
 ## v2.79
 - Contrato de evento: faturar pelo contrato é só individual; faturamento agrupado só pela Análise de faturamento, que passa para a equipe de Faturamento.
 

@@ -136,6 +136,19 @@ main{padding-block:24px 56px}
 #idock{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#idock button{border:0;border-radius:999px;padding:12px 18px;background:#CD1D50;color:#fff;font:700 .95rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}@media print{#idock{display:none!important}}
 #shbtn{color:#fff!important;font-weight:700}
 #shp .box>div{display:flex;flex-direction:column;gap:12px}#shp[data-m=A] #shB,#shp[data-m=B] #shA{display:none}
+
+.ata{display:flex;flex-direction:column;gap:28px}.atafolha{background:#fff;border:1px solid #D5DBEC;border-radius:14px;padding:26px 28px;color:#0A1130}
+.atahd{display:flex;gap:16px;align-items:center;border-bottom:2px solid #CD1D50;padding-bottom:12px;margin-bottom:14px}.atahd .logo{height:34px;filter:invert(1) hue-rotate(180deg)}.atahd h2{margin:0;font-size:1.35rem}.atahd p{margin:2px 0 0;color:#5B6785;font-size:.9rem}
+.atacp{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:12px 0}.atacp div{display:flex;flex-direction:column}.atacp span{font-size:.72rem;font-weight:700;color:#5B6785;text-transform:uppercase;letter-spacing:.05em}.atacp i{display:block;border-bottom:1px solid #0A1130;height:24px}
+.atatb{width:100%;border-collapse:collapse;margin:12px 0}.atatb th,.atatb td{border:1px solid #9AA6C8;padding:0 8px;height:30px;text-align:left;font-size:.85rem}.atatb th{background:#EEF1FA;height:auto;padding:7px 8px}
+.atass{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}.atass div{display:flex;flex-direction:column}.atass i{display:block;border-bottom:1px solid #0A1130;height:28px}.atass span{font-size:.8rem;color:#5B6785;text-align:center;margin-top:4px}
+.atack{margin:14px 0}.atack h3{margin:0 0 6px;font-size:1rem}.atack ul{list-style:none;padding:0;margin:0}.atack li{padding:6px 0 6px 30px;position:relative}.atack li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border:1.6px solid #0A1130;border-radius:3px}
+.atadc{border:1px solid #9AA6C8;border-radius:8px;padding:12px 14px;background:#F5F7FD;margin:12px 0;line-height:1.5}.atagest{margin-top:26px;border-top:2px dashed #9AA6C8;padding-top:12px}.atagest>b{font-size:.85rem;color:#CD1D50;text-transform:uppercase;letter-spacing:.05em}
+@media print{.atafolha{border:0;border-radius:0;padding:0;page-break-after:always;break-after:page}.atafolha:last-child{page-break-after:auto}.ata{gap:0}}
+
+.atalin i{display:block;border-bottom:1px solid #9AA6C8;height:30px}.atah{list-style:none;padding:0;margin:0}.atah li{padding:6px 0 6px 30px;position:relative}.atah li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border:1.6px solid #0A1130;border-radius:3px}
+.atacols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}.atagr{display:flex;flex-direction:column;gap:3px}.atagr.w2{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.atagr.w4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);column-gap:12px}.atagr.w2 b,.atagr.w4 b{grid-column:1/-1}.atagr b{font-size:.72rem;color:#CD1D50;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}.atagr span{position:relative;padding-left:20px;font-size:.78rem;line-height:1.25}.atagr span:before{content:"";position:absolute;left:0;top:1px;width:12px;height:12px;border:1.4px solid #0A1130;border-radius:2px}
+@media print{.atapg{break-before:page;page-break-before:always;margin-top:0}.atatb thead{display:table-header-group}.atatb tr{break-inside:avoid;page-break-inside:avoid}.atagest,.atadc,.atass,.atack{break-inside:avoid;page-break-inside:avoid}.atatb td{height:30px}.atass{margin-top:26px}.atagest{margin-top:22px}}
 .dgears{position:absolute;left:250px;width:1100px;top:455px}.dg3{bottom:auto!important;height:250px;top:170px!important}
 .gr.a{animation:grA 24s linear infinite}.gr.b{animation:grB 24s linear infinite}@keyframes grA{to{transform:rotate(360deg)}}@keyframes grB{to{transform:rotate(-360deg)}}
 .dgsub{position:absolute;left:0;right:0;top:740px;text-align:center;font-size:40px;color:#C9D3F2;font-weight:500}.dgsub b{color:#F8DC5A}
@@ -1306,7 +1319,36 @@ const inicioBody = () => `<section class="hero"><img class="logo xl" src="${LOGO
 <a class="block" href="#/apresentacao" style="text-decoration:none;color:inherit"><span class="kicker">O Workshop</span><h3>Apresentação</h3><p>Ensina a <b>pensar no processo</b>.</p></a>
 <a class="block" href="#/menus" style="text-decoration:none;color:inherit"><span class="kicker">O Manual</span><h3>Funcionalidade dos menus</h3><p>Ensina <b>onde está</b> e <b>como usar</b>.</p></a>
 <a class="block" href="#/areas" style="text-decoration:none;color:inherit"><span class="kicker">O Guia Prático</span><h3>Passo a Passo</h3><p>Orienta <b>como executar a rotina</b>.</p></a></div>
-<div class="cta"><h3>Vamos começar?</h3><p>Conheça a Next01 e siga para o treinamento.</p><a href="#/quem">Ir para Quem somos</a></div>`;
+<div class="cta"><h3>Vamos começar?</h3><p>Conheça a Next01 e siga para o treinamento.</p><a href="#/quem">Ir para Quem somos</a></div>
+<p style="margin-top:16px"><a href="#/ata" style="color:var(--acc,#CD1D50);font-weight:600">Modelo de ata de participação no treinamento →</a></p>`;
+
+const ataCampos = (l) => `<div class="atacp">${l.map(x => `<div><span>${x}</span><i></i></div>`).join('')}</div>`;
+const ataGrupo = () => { const g = (h, a, w) => `<div class="atagr${w ? ' w' + w : ''}"><b>${h}</b>${a.map(x => `<span>${x}</span>`).join('')}</div>`; const m = n => (MENU.find(x => x.g === n) || { items: [] }).items.map(i => i.t);
+  return `<div class="atack"><h3>Conteúdo do encontro</h3><div class="atacols">${g('Ministrado', ['Apresentação (workshop)'])}${g('Passada rápida · Guia Prático', AREAS_LIST.map(a => a.t), 2)}${g('Apenas apresentado (leitura individual)', ['Início', 'Quem somos'].concat(m('Início'), m('Módulos'), m('Utilitários'), ['Dúvidas frequentes', 'Contatos']), 4)}</div>
+<div class="atadc" style="margin-top:12px"><b>Leitura individual.</b> Cada usuário deve ler o manual <b>do início ao fim</b>, assinar a <b>ficha individual</b> e entregá-la ao gestor indicado, confirmando que leu todo o processo.</div></div>`; };
+const ataConteudo = (tit) => { const g = (h, a) => `<div class="atagr${h === 'Guia Prático' ? ' w2' : ''}"><b>${h}</b>${a.map(x => `<span>${x}</span>`).join('')}</div>`; const m = n => (MENU.find(x => x.g === n) || { items: [] }).items.map(i => i.t);
+  return `<div class="atack"><h3>${tit}</h3><div class="atacols">${g('Início', ['Início', 'Quem somos', 'Apresentação (workshop)'])}${g('Menus · Início', m('Início'))}${g('Menus · Módulos', m('Módulos'))}${g('Menus · Utilitários', m('Utilitários'))}${g('Guia Prático', AREAS_LIST.map(a => a.t))}${g('Fim', ['Dúvidas frequentes', 'Contatos'])}</div></div>`; };
+const ataBody = () => `<div class="ata">
+<section class="atafolha"><div class="atahd"><img class="logo" src="${LOGO}" alt="Next01"><div><div class="kicker">Treinamento do sistema Next01</div><h2>Lista de presença</h2><p>Treinamento em grupo: cada participante escreve o nome e assina a presença.</p></div></div>
+${ataCampos(['Empresa', 'Tema do treinamento', 'Data', 'Horário (início e fim)', 'Local ou plataforma', 'Instrutor / consultor'])}
+${ataGrupo()}<table class="atatb"><thead><tr><th style="width:6%">Nº</th><th>Nome completo</th><th style="width:22%">Setor / área</th><th style="width:34%">Assinatura</th></tr></thead><tbody>${Array.from({ length: 32 }, (_, i) => `<tr><td>${i + 1}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
+<div class="atacp"><div style="grid-column:1/-1"><span>Observações</span><i></i></div></div>
+<div class="atass"><div><i></i><span>Instrutor / consultor</span></div><div><i></i><span>Responsável da empresa</span></div></div></section>
+<section class="atafolha"><div class="atahd"><img class="logo" src="${LOGO}" alt="Next01"><div><div class="kicker">Treinamento do sistema Next01</div><h2>Ficha individual de participação</h2><p>Treinamento individual: preencha e entregue ao seu gestor.</p></div></div>
+${ataCampos(['Nome completo', 'Setor / área', 'Gestor responsável', 'Data do treinamento', 'Tema do treinamento', 'Instrutor / consultor'])}
+<div class="atadc" style="margin-top:0"><b>Como usar.</b> Leia o manual <b>do início ao fim</b>, marque cada item, assine e entregue esta ficha ao seu gestor indicado, confirmando que leu todo o processo.</div><div class="atack"><h3>Marque o que foi realizado</h3><ul><li>Participei do treinamento e entendi a lógica do processo.</li><li>Tirei minhas dúvidas e sei a quem recorrer (Contatos).</li></ul></div>${ataConteudo('Li com atenção, do início ao fim (marque cada item)')}
+<div class="atadc atapg"><b>Declaração.</b> Declaro que participei do treinamento, que li o Manual e o Guia Prático da minha área e que vou executar os serviços com <b>compromisso e responsabilidade</b>, ciente de que uma área que não executa o seu processo interfere na execução das outras.</div>
+<div class="atacp"><div style="grid-column:1/-1"><span>Dúvidas ou pontos para o gestor acompanhar</span><i></i></div></div>
+<div class="atass"><div><i></i><span>Assinatura do participante</span></div><div><i></i><span>Data</span></div></div>
+<div class="atagest"><b>Entregue ao gestor</b><div class="atass"><div><i></i><span>Visto do gestor</span></div><div><i></i><span>Data de recebimento</span></div></div></div></section>
+<section class="atafolha"><div class="atahd"><img class="logo" src="${LOGO}" alt="Next01"><div><div class="kicker">Treinamento do sistema Next01</div><h2>Dificuldades e treinamento aprofundado</h2><p>Escreva o que não ficou claro. O gestor encaminha à Next01 se for preciso um treinamento mais aprofundado.</p></div></div>
+${ataCampos(['Nome completo', 'Setor / área'])}
+<div class="atack"><h3>Onde encontrei dificuldade (módulo, tela ou rotina)</h3><div class="atalin">${'<i></i>'.repeat(6)}</div></div>
+<div class="atack"><h3>O que não ficou claro ou o que aconteceu</h3><div class="atalin">${'<i></i>'.repeat(7)}</div></div>
+<div class="atack"><h3>Preciso de treinamento aprofundado?</h3><ul class="atah"><li>Sim, sobre: ______________________________________________</li><li>Não, consegui entender com o manual.</li></ul></div>
+<div class="atack"><h3>Parecer do gestor</h3><div class="atalin">${'<i></i>'.repeat(3)}</div></div>
+<div class="atass"><div><i></i><span>Assinatura do participante</span></div><div><i></i><span>Visto do gestor</span></div></div></section></div>`;
+const ataPage = () => head('Modelo de ata de participação no treinamento', 'Dois modelos prontos para imprimir: lista de presença (treinamento em grupo) e ficha individual (a pessoa preenche e entrega ao gestor).') + `<p style="margin:0 0 16px"><a class="cta-btn" href="#/imprimir/ata" style="display:inline-block;background:#CD1D50;color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none">Imprimir / Salvar como PDF</a></p>` + ataBody();
 const quemBody = () => `<section class="hero"><img class="logo xl" src="${LOGO}" alt="Next01"><div class="kicker">Next01 Software</div><h1>Quem somos</h1><p>${QUEM.intro}</p></section>
 <div class="cols3">${QUEM.cards.map(c => `<div class="block"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>
 <h2 class="gh">Três etapas até a órbita</h2><div class="cols3">${QUEM.etapas.map(c => `<div class="block"><span class="kicker">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}</div>
@@ -1325,6 +1367,7 @@ function page(a, b, c) {
   if (a === 'faq') return head('Dúvidas frequentes') + `<div class="layer">${faqBody()}</div>`;
   if (a === 'contatos') return head('Contatos') + contatosPage();
   if (a === 'chamados') return head('Contatos') + contatosPage();
+  if (a === 'ata') return ataPage();
   if (a === 'quem') return quemBody();
   return inicioBody();
 }
@@ -1337,9 +1380,10 @@ function pdfChooser() {
 <h2>Início e Quem somos</h2><ul class="tiles">${tile('inicio', 'Início', 'A página inicial do manual.')}${tile('quem', 'Quem somos', '')}</ul>
 <h2>Funcionalidade dos menus</h2><ul class="tiles">${tile('menus', 'Todos os módulos', 'Entender, conhecer as telas e fazer, de todos os módulos.')}${PDFMODS().map(i => tile('menus/' + i.id, i.t, i.d)).join('')}</ul>
 <h2>Guia Prático - Passo a Passo</h2><ul class="tiles">${tile('areas', 'Todas as áreas', 'O passo a passo de todas as áreas.')}${PDFAREAS().map(x => tile('areas/' + x.id, x.t, x.d)).join('')}</ul>
-<h2>Outros</h2><ul class="tiles">${tile('faq', 'Dúvidas frequentes', '')}${tile('contatos', 'Contatos', '')}</ul></div>`;
+<h2>Outros</h2><ul class="tiles">${tile('faq', 'Dúvidas frequentes', '')}${tile('contatos', 'Contatos', '')}${tile('ata', 'Modelo de ata de treinamento', 'Lista de presença e ficha individual para imprimir.')}</ul></div>`;
 }
 function book(b, c) {
+  if (b === 'ata') { return `<div class="bar"><span>Pré-visualização do PDF · Ata de participação</span><span><a href="#/imprimir" style="margin-right:14px">← Escolher outra parte</a><button onclick="window.print()">Imprimir / Salvar como PDF</button></span></div>` + ataBody(); }
   printing = true;
   const sec = (t, h) => `<section class="chap"><h1>${t}</h1>${h}</section>`;
   const modHtml = i => `<h2>${i.t}</h2><p class="d">${i.d}</p>${itemFull(i)}`;
