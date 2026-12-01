@@ -1,5 +1,9 @@
 # Versões do Manual Next01
 
+## v2.58
+- Guia Financeiro: duplicidade (falar com Faturamento/Comercial), aba Despesas no contrato e vínculo de despesa ao evento, guia Relatórios (receber, pagar, caixa e banco).
+- Guia Financeiro: boletos emitidos pelo Faturamento; Financeiro envia a remessa ao banco e avisa o Faturamento em caso de erro.
+
 ## v2.57
 - Guia Prático Financeiro: cadastros, contas a receber e a pagar, boletos, caixa e conciliação, reabrir/cancelar/excluir.
 
