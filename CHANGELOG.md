@@ -1,5 +1,15 @@
 # Versões do Manual Next01
 
+## v2.87
+- Guia Prático › Faturamento › Emissão de notas avulsas: passo "Nota de ressarcimento" (modo avulso; data inicial e final = data da emissão) e observação de que ressarcimento é pontual e, se emitido pela Análise, medição ou Faturar, gera conflito de informações.
+- Guia Prático › Comercial › Contrato de evento: a mesma observação sobre ressarcimento.
+
+## v2.86
+- Vídeo do Início retirado por ora (fica para a próxima etapa). Arquivos do vídeo guardados fora do projeto.
+
+## v2.85
+- Início: vídeo de apresentação do Manual Next01 (1m26s, legendas, sem áudio) logo abaixo do título. Arquivos next01-video.mp4 e next01-video.jpg na raiz. Não aparece na impressão/PDF.
+
 ## v2.84
 - Ata: espaçamento confortável de volta (sem apertar para caber em uma folha). Grupo: 32 linhas em 2 páginas. Individual: página 1 (dados, conteúdo marcado), página 2 (declaração, dúvidas, assinaturas, entrega ao gestor), página 3 (dificuldades e treinamento aprofundado).
 
